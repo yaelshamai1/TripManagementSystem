@@ -1,4 +1,4 @@
-﻿using backend.Moudels;
+﻿using backend.Models;
 
 namespace backend.Repositories
 {
@@ -7,8 +7,6 @@ namespace backend.Repositories
         Task<List<Student>> GetAllAsync();
         Task<Student> GetByIdAsync(string id);
         Task AddAsync(Student student);
-        //Task UpdateAsync(Student student);
-        //Task DeleteAsync(string id);
 
     }
 }

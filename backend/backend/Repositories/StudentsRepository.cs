@@ -1,5 +1,5 @@
 ﻿using Npgsql;
-using backend.Moudels;
+using backend.Models;
 using Dapper;
 
 namespace backend.Repositories
@@ -15,8 +15,8 @@ namespace backend.Repositories
         public async Task AddAsync(Student student)
         {
             using var connection = GetConnection();
-            var sql = "INSERT INTO Students (IdNumber, FullName, ClassName, TeacherId)" +
-                "VALUES (@IdNumber, @FullName, @ClassName, @TeacherId)";
+            var sql = "INSERT INTO Students (IdNumber, FullName, ClassId)" +
+                "VALUES (@IdNumber, @FullName, @ClassId)";
             await connection.ExecuteAsync(sql, student);
 
         }

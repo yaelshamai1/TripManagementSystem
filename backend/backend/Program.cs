@@ -1,3 +1,5 @@
+using backend;
+using backend.Controllers;
 using backend.Repositories;
 using Microsoft.Extensions.Options;
 
@@ -9,8 +11,21 @@ builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 builder.Services.AddScoped<IStudentsRepository, StudentsRepository>();
+builder.Services.AddScoped<ITeachersRepository, TeachersRepository>();
+builder.Services.AddScoped<IClassesRepository, ClassesRepository>();
+builder.Services.AddScoped<ILocationsRepository, LocationsRepository>();
+builder.Services.AddHostedService<LocationSimulatorService>();
+builder.Services.AddScoped<LocationsController>();
+
+builder.Services.AddCors(options => {
+    options.AddDefaultPolicy(policy => {
+        policy.AllowAnyOrigin().AllowAnyHeader().AllowAnyMethod();
+    });
+});
 
 var app = builder.Build();
+
+app.UseCors();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

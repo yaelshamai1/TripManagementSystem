@@ -1,4 +1,4 @@
-﻿using backend.Moudels;
+﻿using backend.Models;
 using backend.Repositories;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -10,9 +10,12 @@ namespace backend.Controllers
     public class StudentsController : ControllerBase
     {
         private readonly IStudentsRepository _studentsRepository;
-        public StudentsController(IStudentsRepository studentsRepository)
+        private readonly ITeachersRepository _teachersRepository;
+
+        public StudentsController(IStudentsRepository studentsRepository, ITeachersRepository teachersRepository)
         {
             _studentsRepository = studentsRepository;
+            _teachersRepository = teachersRepository;
         }
         [HttpGet]
         public async Task<ActionResult<List<Student>>> GetAllAsync()
@@ -38,5 +41,6 @@ namespace backend.Controllers
             await _studentsRepository.AddAsync(student);
             return Ok();
         }
+        
     }
 }
