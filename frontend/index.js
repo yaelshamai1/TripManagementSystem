@@ -81,16 +81,28 @@ async function addStudent() {
         TeacherId: ""
     };
 
-    const response = await fetch(studentsUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(newStudent)
-    });
+    try {
+        const response = await fetch(studentsUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(newStudent)
+        });
 
-    if (response.ok) {
-        alert("נרשמת בהצלחה!");
-        fetchStudents();
+        if (response.ok) {
+            alert("נרשמת בהצלחה!");
+            fetchStudents();
+        }
+        else {
+            const errorMessage = await response.text();
+            alert(errorMessage);
+        }
     }
+    catch (error) {
+        console.error("Error:", error);
+        alert("אירעה שגיאת תקשורת עם השרת.");
+    }
+    
+
 }
 
 async function addTeacher() {
