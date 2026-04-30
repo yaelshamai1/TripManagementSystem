@@ -14,11 +14,17 @@ namespace backend.Repositories
 
         public async Task AddAsync(Student student)
         {
-            using var connection = GetConnection();
-            var sql = "INSERT INTO Students (IdNumber, FullName, ClassId)" +
-                "VALUES (@IdNumber, @FullName, @ClassId)";
-            await connection.ExecuteAsync(sql, student);
-
+            try
+            {
+                using var connection = GetConnection();
+                var sql = "INSERT INTO Students (IdNumber, FullName, ClassId)" +
+                    "VALUES (@IdNumber, @FullName, @ClassId)";
+                await connection.ExecuteAsync(sql, student);
+            }
+            catch (Npgsql.PostgresException ex) when (ex.SqlState == "23505")
+            {
+                throw new Exception("תלמידה עם תעודת זהות זו כבר קיימת במערכת.");
+            }
         }
 
         public async Task<List<Student>> GetAllAsync()
