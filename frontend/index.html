@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial - scale=1.0">
+        <title>Annual trip</title>
+        <link rel="stylesheet" href="indexStyle.css">
+    </head>
+    <body>
+        <div class="wrapper">
+            <h1 id="main-title">הרשמי לטיול</h1>
+            <div>
+                <input type="text" id="student-name" placeholder="שם מלא">
+            </div>
+            <div>
+                <input type="text" id="student-id" placeholder="מס' תעודת זהות">
+            </div>
+            <div id="class-container">
+                <select id="student-class">
+                    <option value="" disabled selected>בחרי כיתה</option>
+                </select>
+            </div>
+            <div>
+                <button id="main-button" onclick="addStudent()">אישור</button>
+            </div>
+            <div class="switch-link">
+                <p id="helper-text">האם את מורה? <a href="#" onclick="switchToTeacherLogin()">לחצי כאן לכניסת מורות</a></p>
+            </div>
+        </div>
+
+        <script src="index.js"></script>
+    </body>
+</html>
